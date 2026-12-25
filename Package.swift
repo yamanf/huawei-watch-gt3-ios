@@ -10,11 +10,11 @@ let package = Package(
         .target(
             name: "HuaSideloadParsing",
             path: "HuaSideload",
-            exclude: ["Assets.xcassets"],
+            exclude: ["Assets.xcassets", "tr.lproj"],
             sources: ["HiChainJSON.swift", "HuaweiProtocol.swift", "Localization.swift", "Translations.swift", "PairingSetup.swift",
                       "WatchFaceSupport.swift", "WatchFacePackage.swift", "CredentialStore.swift", "HWTAnalyzer.swift",
                       "HuaweiAuth.swift", "HiChainLite.swift", "LegacyPairing.swift", "PairingMethod.swift", "HuaweiFeatures.swift",
-                      "HuaweiSession.swift", "WatchAppCatalog.swift", "BluetoothWriteQueue.swift", "CommandRunner.swift"]
+                      "HuaweiSession.swift", "WatchAppCatalog.swift", "BluetoothWriteQueue.swift", "CommandRunner.swift", "WatchWeather.swift"]
         ),
         .testTarget(
             name: "HuaSideloadParsingTests",

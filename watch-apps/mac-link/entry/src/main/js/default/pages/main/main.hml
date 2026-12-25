@@ -1,0 +1,82 @@
+<stack class="screen">
+    <slider class="knobline" ref="knob" min="0" max="100" value="{{turn}}" onchange="spin"></slider>
+    <div class="mask"></div>
+    <progress class="ring" type="arc" percent="{{share}}" style="color: {{color}};"></progress>
+    <image class="spark" src="{{spark}}"></image>
+    <text class="state" style="color: {{color}};">{{state}}</text>
+
+    <div class="answer" show="{{isHome}}">
+        <list class="list" ref="rows">
+            <list-item class="item" for="{{items}}">
+                <text class="mid" if="{{$item.mid}}" style="color: {{$item.c}};">{{$item.t}}</text>
+                <text class="line" if="{{$item.side}}" style="color: {{$item.c}};">{{$item.t}}</text>
+            </list-item>
+        </list>
+    </div>
+    <div class="buttons" show="{{isHome}}">
+        <div class="small" onclick="left">
+            <image class="icon" src="{{leftIcon}}"></image>
+        </div>
+        <div class="mic" onclick="talk">
+            <image class="micicon" src="/common/images/mic.png"></image>
+        </div>
+        <div class="small" onclick="menu">
+            <image class="icon" src="/common/images/grid.png"></image>
+        </div>
+    </div>
+
+    <div class="ask" show="{{isAsk}}">
+        <div class="head">
+            <text class="name" style="width: {{nameWidth}};">{{name}}</text>
+            <text class="count" if="{{more}}">{{page}}</text>
+        </div>
+        <div class="step" onclick="next">
+            <div class="item" for="{{lines}}">
+                <text class="mid" if="{{$item.mid}}" style="color: {{$item.c}};">{{$item.t}}</text>
+                <text class="line" if="{{$item.side}}" style="color: {{$item.c}};">{{$item.t}}</text>
+            </div>
+        </div>
+        <div class="pills">
+            <div class="pill no" onclick="deny">
+                <text class="label">{{no}}</text>
+            </div>
+            <div class="pill yes" style="background-color: {{tint}};" onclick="allow">
+                <text class="label">{{yes}}</text>
+            </div>
+        </div>
+        <div class="halt" if="{{busy}}" onclick="stop">
+            <image class="icon" src="/common/images/stop.png"></image>
+        </div>
+    </div>
+
+    <div class="page" show="{{isMenu}}">
+        <div class="menuhead" onclick="close">
+            <image class="icon" src="/common/images/back.png"></image>
+            <text class="menutitle">Menü</text>
+        </div>
+        <list class="menu" ref="menu">
+            <list-item class="entry" for="{{entries}}">
+                <div class="pair" if="{{$item.duo}}">
+                    <div class="tile" onclick="quick($item.x1)">
+                        <div class="spot"><image class="icon" src="{{$item.i1}}"></image></div>
+                        <text class="tiletext" style="height: {{$item.h1}};">{{$item.n1}}</text>
+                    </div>
+                    <div class="tile" onclick="quick($item.x2)">
+                        <div class="spot"><image class="icon" src="{{$item.i2}}"></image></div>
+                        <text class="tiletext" style="height: {{$item.h2}};">{{$item.n2}}</text>
+                    </div>
+                </div>
+                <div class="pair" if="{{$item.head}}">
+                    <text class="section">{{$item.n}}</text>
+                </div>
+                <div class="chat" if="{{$item.chat}}" style="background-color: {{$item.b}};" onclick="choose($item.x)">
+                    <div class="dot" style="background-color: {{$item.c}};"></div>
+                    <div class="words">
+                        <text class="chatname">{{$item.n}}</text>
+                        <text class="chatstate" style="color: {{$item.c}};">{{$item.s}}</text>
+                    </div>
+                </div>
+            </list-item>
+        </list>
+    </div>
+</stack>

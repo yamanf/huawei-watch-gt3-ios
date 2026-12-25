@@ -129,6 +129,8 @@ final class HuaweiSession {
 
     // Live heartbeats while HeartRateStream is open
     var onHeartBeats: (([HeartRateStream.Beat]) -> Void)?
+    // The watch wants current weather
+    var onWeatherRequest: (() -> Void)?
     private var loggedHeartPacket = false
 
     private let store = WatchStore()
@@ -265,6 +267,14 @@ final class HuaweiSession {
             log(.info, L("The watch confirmed watch face \(report.fileName) (report type \(report.reportType)); confirmation sent",
                          "Saat \(report.fileName) kadranını onayladı (bildirim türü \(report.reportType)); onay gönderildi"))
             onWatchFaceConfirm?(report)
+            return
+        }
+        if isPaired, packet.serviceId == WatchWeather.serviceId, packet.commandId == WatchWeather.Command.watchAsks {
+            // 0x186AA: "send it now"; anything else is only acknowledged first
+            if packet.tlv?.int(0x7F) != 0x186AA {
+                send(WatchWeather.serviceId, WatchWeather.Command.watchAsks, HuaweiTLV().with(0x01, .bigEndian(UInt32(HuaweiPacket.resultSuccess))), encrypted: false)
+            }
+            onWeatherRequest?()
             return
         }
         if isPaired, packet.serviceId == HeartRateStream.serviceId {

@@ -1,0 +1,562 @@
+.screen {
+    left: 0px;
+    top: 0px;
+    width: 466px;
+    height: 466px;
+    background-color: #000000;
+}
+
+.page {
+    left: 0px;
+    top: 0px;
+    width: 466px;
+    height: 466px;
+    flex-direction: column;
+    align-items: center;
+    background-color: #000000;
+}
+
+.head {
+    width: 300px;
+    height: 84px;
+    margin-top: 14px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.chevron {
+    width: 24px;
+    height: 40px;
+}
+
+.titles {
+    width: 230px;
+    height: 80px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.title {
+    width: 230px;
+    height: 40px;
+    font-size: 30px;
+    color: #FFFFFF;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+.under {
+    width: 230px;
+    height: 38px;
+    font-size: 30px;
+    color: #8E99A8;
+    text-align: center;
+}
+
+.list {
+    width: 410px;
+    height: 364px;
+}
+
+.item {
+    width: 410px;
+    height: 112px;
+}
+
+.row {
+    width: 410px;
+    height: 102px;
+    border-radius: 40px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.tapzone {
+    height: 102px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.dot {
+    width: 68px;
+    height: 68px;
+    margin-left: 18px;
+    border-radius: 34px;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon {
+    width: 36px;
+    height: 36px;
+}
+
+.words {
+    height: 84px;
+    margin-left: 18px;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.name {
+    height: 40px;
+    font-size: 30px;
+    text-overflow: ellipsis;
+}
+
+.tall {
+    height: 80px;
+    font-size: 30px;
+    text-overflow: ellipsis;
+}
+
+.sub {
+    height: 40px;
+    font-size: 30px;
+    text-overflow: ellipsis;
+}
+
+.track {
+    width: 82px;
+    height: 48px;
+    border-radius: 24px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.on {
+    background-color: #34C46A;
+    justify-content: flex-end;
+}
+
+.off {
+    background-color: #4A515C;
+    justify-content: flex-start;
+}
+
+.knob {
+    width: 38px;
+    height: 38px;
+    margin-left: 5px;
+    margin-right: 5px;
+    border-radius: 19px;
+    background-color: #FFFFFF;
+}
+
+.ring {
+    left: 0px;
+    top: 0px;
+    width: 466px;
+    height: 466px;
+    center-x: 233px;
+    center-y: 233px;
+    radius: 222px;
+    start-angle: 220deg;
+    total-angle: 280deg;
+    stroke-width: 16px;
+    background-color: #22262D;
+}
+
+.dialhead {
+    left: 83px;
+    top: 48px;
+    width: 300px;
+    height: 64px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.dialtitle {
+    width: 210px;
+    height: 40px;
+    font-size: 30px;
+    color: #FFFFFF;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+.round {
+    top: 146px;
+    width: 92px;
+    height: 92px;
+    border-radius: 46px;
+    background-color: #2B3038;
+    justify-content: center;
+    align-items: center;
+}
+
+.minus {
+    left: 38px;
+}
+
+.plus {
+    left: 336px;
+}
+
+.flat {
+    width: 38px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: #FFFFFF;
+}
+
+.cross {
+    width: 36px;
+    height: 36px;
+}
+
+.value {
+    left: 133px;
+    top: 162px;
+    width: 200px;
+    height: 60px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.hint {
+    left: 73px;
+    top: 246px;
+    width: 320px;
+    height: 40px;
+    font-size: 30px;
+    color: #8E99A8;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+.chips {
+    left: 53px;
+    top: 300px;
+    width: 360px;
+    height: 68px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.chip {
+    height: 68px;
+    margin-left: 4px;
+    margin-right: 4px;
+    border-radius: 34px;
+    justify-content: center;
+    align-items: center;
+}
+
+.chiptext {
+    height: 40px;
+    font-size: 30px;
+    text-align: center;
+}
+
+.padhead {
+    left: 113px;
+    top: 14px;
+    width: 240px;
+    height: 54px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.padtitle {
+    width: 180px;
+    height: 40px;
+    font-size: 30px;
+    color: #FFFFFF;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+.key {
+    width: 106px;
+    height: 94px;
+    border-radius: 34px;
+    background-color: #1D2127;
+    justify-content: center;
+    align-items: center;
+}
+
+.arrow {
+    background-color: #343B46;
+}
+
+.ok {
+    background-color: #2F7BF6;
+}
+
+.x0 {
+    left: 66px;
+}
+
+.x1 {
+    left: 180px;
+}
+
+.x2 {
+    left: 294px;
+}
+
+.y0 {
+    top: 76px;
+}
+
+.y1 {
+    top: 178px;
+}
+
+.y2 {
+    top: 280px;
+}
+
+.keytext {
+    width: 100px;
+    height: 40px;
+    font-size: 30px;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.oktext {
+    width: 104px;
+    height: 40px;
+    font-size: 30px;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.power {
+    left: 168px;
+    top: 384px;
+    width: 130px;
+    height: 60px;
+    border-radius: 30px;
+    background-color: #B93A3A;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover {
+    left: 0px;
+    top: 0px;
+    width: 466px;
+    height: 466px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #000000;
+}
+
+.big {
+    width: 44px;
+    height: 44px;
+}
+
+.note {
+    width: 370px;
+    height: 160px;
+    margin-top: 14px;
+    font-size: 30px;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.retry {
+    width: 230px;
+    height: 68px;
+    margin-top: 8px;
+    border-radius: 34px;
+    background-color: #2B3038;
+    justify-content: center;
+    align-items: center;
+}
+
+.retrytext {
+    width: 220px;
+    height: 40px;
+    font-size: 30px;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.keyhead {
+    width: 280px;
+    height: 60px;
+    margin-top: 22px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.keytitle {
+    width: 220px;
+    height: 40px;
+    font-size: 30px;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+.keyrows {
+    width: 390px;
+    height: 330px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.keyrow {
+    width: 390px;
+    height: 108px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.tile {
+    margin-left: 4px;
+    margin-right: 4px;
+    border-radius: 36px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.tiletext {
+    height: 40px;
+    font-size: 30px;
+    text-align: center;
+}
+
+.pair {
+    width: 410px;
+    height: 102px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quick {
+    width: 201px;
+    height: 102px;
+    border-radius: 40px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.spot {
+    width: 54px;
+    height: 54px;
+    margin-left: 10px;
+    border-radius: 27px;
+    justify-content: center;
+    align-items: center;
+}
+
+.quicktext {
+    width: 126px;
+    margin-left: 8px;
+    font-size: 30px;
+    color: #FFFFFF;
+}
+
+.dabs {
+    left: 48px;
+    top: 268px;
+    width: 370px;
+    height: 68px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.dab {
+    width: 64px;
+    height: 64px;
+    margin-left: 4px;
+    margin-right: 4px;
+    border-radius: 32px;
+    justify-content: center;
+    align-items: center;
+}
+
+.disc {
+    width: 44px;
+    height: 44px;
+}
+
+.power2 {
+    left: 192px;
+    top: 360px;
+    width: 82px;
+    height: 82px;
+    border-radius: 41px;
+    justify-content: center;
+    align-items: center;
+}
+
+.paint {
+    width: 82px;
+    height: 82px;
+    border-radius: 41px;
+}
+
+.paint2 {
+    width: 64px;
+    height: 64px;
+    border-radius: 32px;
+}
+
+.halo {
+    width: 96px;
+    height: 96px;
+    border-radius: 48px;
+    background-color: #FFFFFF;
+}
+
+.halo2 {
+    width: 78px;
+    height: 78px;
+    border-radius: 39px;
+    background-color: #FFFFFF;
+}
+
+.hub {
+    left: 181px;
+    top: 181px;
+    width: 104px;
+    height: 104px;
+    border-radius: 52px;
+    justify-content: center;
+    align-items: center;
+}
+
+.hole {
+    width: 80px;
+    height: 80px;
+    border-radius: 40px;
+    background-color: #000000;
+    justify-content: center;
+    align-items: center;
+}
+
+.knobline {
+    left: 183px;
+    top: 180px;
+    width: 100px;
+    height: 20px;
+    color: #000000;
+    selected-color: #000000;
+}
+
+.mask {
+    left: 133px;
+    top: 150px;
+    width: 200px;
+    height: 84px;
+    background-color: #000000;
+}

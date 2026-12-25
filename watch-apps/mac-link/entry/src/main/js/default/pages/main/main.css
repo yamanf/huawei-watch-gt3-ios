@@ -1,0 +1,323 @@
+.screen {
+    left: 0px;
+    top: 0px;
+    width: 466px;
+    height: 466px;
+    background-color: #000000;
+}
+
+.ring {
+    left: 0px;
+    top: 0px;
+    width: 466px;
+    height: 466px;
+    center-x: 233px;
+    center-y: 233px;
+    radius: 227px;
+    start-angle: 220deg;
+    total-angle: 280deg;
+    stroke-width: 6px;
+    background-color: #26221F;
+}
+
+.spark {
+    left: 209px;
+    top: 12px;
+    width: 48px;
+    height: 48px;
+}
+
+.state {
+    left: 103px;
+    top: 58px;
+    width: 260px;
+    height: 40px;
+    font-size: 30px;
+    text-align: center;
+}
+
+.answer {
+    left: 55px;
+    top: 98px;
+    width: 356px;
+    height: 240px;
+}
+
+.list {
+    width: 356px;
+    height: 240px;
+}
+
+.item {
+    width: 356px;
+    height: 40px;
+}
+
+.mid {
+    width: 356px;
+    height: 40px;
+    font-size: 30px;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+.line {
+    width: 356px;
+    height: 40px;
+    font-size: 30px;
+    text-align: left;
+    text-overflow: ellipsis;
+}
+
+.buttons {
+    left: 101px;
+    top: 346px;
+    width: 264px;
+    height: 88px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.small {
+    width: 68px;
+    height: 68px;
+    border-radius: 34px;
+    background-color: #2E2925;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon {
+    width: 36px;
+    height: 36px;
+}
+
+.mic {
+    width: 88px;
+    height: 88px;
+    border-radius: 44px;
+    background-color: #BC5B3A;
+    justify-content: center;
+    align-items: center;
+}
+
+.micicon {
+    width: 48px;
+    height: 48px;
+}
+
+.ask {
+    left: 55px;
+    top: 98px;
+    width: 356px;
+    height: 344px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.head {
+    width: 340px;
+    height: 40px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.name {
+    height: 40px;
+    font-size: 30px;
+    color: #A39B92;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+.count {
+    width: 70px;
+    height: 40px;
+    font-size: 30px;
+    color: #F2B84B;
+    text-align: center;
+}
+
+.step {
+    width: 356px;
+    height: 160px;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.pills {
+    width: 332px;
+    height: 76px;
+    margin-top: 4px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.pill {
+    width: 160px;
+    height: 76px;
+    border-radius: 38px;
+    justify-content: center;
+    align-items: center;
+}
+
+.no {
+    background-color: #3A342F;
+}
+
+.yes {
+    background-color: #3A342F;
+}
+
+.label {
+    width: 140px;
+    height: 40px;
+    font-size: 30px;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.halt {
+    width: 56px;
+    height: 56px;
+    margin-top: 6px;
+    border-radius: 28px;
+    background-color: #2E2925;
+    justify-content: center;
+    align-items: center;
+}
+
+.knobline {
+    left: 183px;
+    top: 200px;
+    width: 100px;
+    height: 20px;
+    color: #000000;
+    selected-color: #000000;
+}
+
+.mask {
+    left: 133px;
+    top: 170px;
+    width: 200px;
+    height: 84px;
+    background-color: #000000;
+}
+
+.page {
+    left: 0px;
+    top: 0px;
+    width: 466px;
+    height: 466px;
+    flex-direction: column;
+    align-items: center;
+    background-color: #000000;
+}
+
+.menuhead {
+    width: 300px;
+    height: 70px;
+    margin-top: 14px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.menutitle {
+    width: 90px;
+    height: 40px;
+    font-size: 30px;
+    color: #F5F1EB;
+    text-align: center;
+}
+
+.menu {
+    width: 410px;
+    height: 378px;
+}
+
+.entry {
+    width: 410px;
+    height: 112px;
+}
+
+.pair {
+    width: 410px;
+    height: 102px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tile {
+    width: 201px;
+    height: 102px;
+    border-radius: 40px;
+    background-color: #2E2925;
+    flex-direction: row;
+    align-items: center;
+}
+
+.spot {
+    width: 56px;
+    height: 56px;
+    margin-left: 12px;
+    border-radius: 28px;
+    background-color: #BC5B3A;
+    justify-content: center;
+    align-items: center;
+}
+
+.tiletext {
+    width: 118px;
+    margin-left: 8px;
+    font-size: 30px;
+    color: #F5F1EB;
+}
+
+.section {
+    width: 410px;
+    height: 40px;
+    font-size: 30px;
+    color: #A39B92;
+    text-align: center;
+}
+
+.chat {
+    width: 410px;
+    height: 102px;
+    border-radius: 40px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.dot {
+    width: 20px;
+    height: 20px;
+    margin-left: 28px;
+    border-radius: 10px;
+}
+
+.words {
+    width: 330px;
+    height: 84px;
+    margin-left: 18px;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.chatname {
+    width: 320px;
+    height: 40px;
+    font-size: 30px;
+    color: #F5F1EB;
+    text-overflow: ellipsis;
+}
+
+.chatstate {
+    width: 320px;
+    height: 40px;
+    font-size: 30px;
+}

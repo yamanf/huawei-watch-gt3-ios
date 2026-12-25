@@ -6,6 +6,43 @@
 
 <p align="center">▶ <a href="https://youtu.be/za6RO3lPc5c">The story behind this project</a> (YouTube, 10 min, in Turkish and English)</p>
 
+> **This is a fork with additions for the HUAWEI WATCH GT 3.** The iPhone app, the Bluetooth protocol and the watch app tools are the work of
+> [burak4arslan and contributors](https://github.com/burak4arslan/huawei-watch-sideload-ios); please star and report general problems there.
+
+## What this fork adds
+
+| <img src="docs/gt3/face-altin.png" width="170" alt="Altin Klasik watch face"> | <img src="docs/gt3/face-yesil.png" width="170" alt="Yesil Klasik watch face"> | <img src="docs/gt3/face-lcd.png" width="170" alt="Retro LCD watch face"> |
+|:---:|:---:|:---:|
+
+- **Claude Code on the wrist:** see your chats, approve a single step with a signed answer, talk to a chat. With a small helper for the Mac.
+- **Home Assistant on the wrist:** lights, colours, covers, heating, remotes and scenes, with the crown for percentages.
+- **Voice assistant** on the watch and through Siri, for the home, the weather, reminders and questions.
+- **Weather, sunrise and sunset** sent to the watch, including the rule the GT 3 follows for forecasts (24 hours and 8 days, nothing else).
+- **Watch faces made with Python**, three finished faces, and notes on the format.
+- **A stricter build** for watch apps that finds the causes of error 103 before the watch does.
+
+**➡ [Full description, setup, security model and lessons learned](docs/GT3.md)**
+
+<details><summary><b>Türkçe özet</b></summary>
+
+Bu depo, iPhone ile kullanılan bir HUAWEI WATCH GT 3'e kendi uygulamalarını ve kadranlarını yüklemek için yapılan
+[HuaSideload](https://github.com/burak4arslan/huawei-watch-sideload-ios) projesinin genişletilmiş hâlidir. Eklenenler:
+
+- **Saatte Claude Code:** sohbetlerini görür, tek bir adımı imzalı olarak onaylar ya da reddeder, sohbete sesle yazarsın. Mac'te küçük bir yardımcı program çalışır.
+- **Saatte Home Assistant:** ışık, renk, perde, ısıtma, kumanda ve sahneler; yüzdeler tekerle ayarlanır.
+- **Sesli asistan:** saatten ve Siri'den; ev, hava durumu, hatırlatma ve sorular için.
+- **Hava durumu, gün doğumu ve batımı:** GT 3 tahmini yalnızca tam 24 saat ve 8 gün olarak kabul ediyor.
+- **Python ile kadran yapımı** ve üç hazır kadran.
+- **103 hatasını saate yüklemeden önce yakalayan** derleme denetimleri.
+
+Kurulum, güvenlik sınırları ve öğrendiklerimiz: [docs/GT3.md](docs/GT3.md) (İngilizce). Resmî bir proje değildir; Huawei ya da Anthropic ile bağlantısı yoktur.
+
+</details>
+
+---
+
+*The original README follows.*
+
 Huawei Health on iPhone can pair with a Huawei watch, but it cannot install your own watch faces or your own apps, and
 it offers [AppGallery](https://consumer.huawei.com/en/support/content/en-us16066729/) and
 [music transfer](https://consumer.huawei.com/en/support/content/en-us00754824/) only for certain models.
@@ -269,3 +306,4 @@ on your watch.
 - Thanks to everyone who tried it on their own watch and reported back in the issues: [megger-cgfx](https://github.com/megger-cgfx), [arduinix52](https://github.com/arduinix52), [Sentiax](https://github.com/Sentiax), [miyuaoki0385](https://github.com/miyuaoki0385), [TalhaKarasu](https://github.com/TalhaKarasu), [macixovv](https://github.com/macixovv), [IEBsystems](https://github.com/IEBsystems), [mascotic](https://github.com/mascotic), [htthinh1999](https://github.com/htthinh1999), [MahmoudPayne](https://github.com/MahmoudPayne), [J0KER-PR1EST](https://github.com/J0KER-PR1EST) and [guapo3266](https://github.com/guapo3266).
 
 HUAWEI, HarmonyOS and AppGallery are trademarks of Huawei Technologies Co., Ltd. This project is not affiliated with Huawei.
+Claude is a trademark of Anthropic, PBC; Home Assistant is a trademark of its owner. This fork is not affiliated with either.

@@ -126,6 +126,10 @@ final class WatchLink: NSObject, ObservableObject {
     private var servicesAwaitingCharacteristics = 0
     private let parser = HuaweiPacketParser()
     private var session: HuaweiSession!
+    // The parts of a weather forecast this watch accepted last time
+    private var weatherParts: WatchWeather.Parts?
+    private var forecastRefused = false
+    private static var facesFromMacDone = false
     let features: [WatchFeature]
     let speaker = WatchSpeaker()
     private var bridges: [String: WatchAppBridge] = [:]
@@ -200,6 +204,7 @@ final class WatchLink: NSObject, ObservableObject {
             }
             bridge.receive(from: source, data: data)
         }
+        session.onWeatherRequest = { [weak self] in self?.features.forEach { $0.watchAsksForWeather() } }
         for feature in features { feature.attach(to: self) }
         append(.info, L("Features: ", "Özellikler: ") + features.map { String(describing: type(of: $0)) }.joined(separator: ", ")
                + L(" · bundled watch apps: ", " · paketli saat uygulamaları: ")
@@ -558,6 +563,80 @@ final class WatchLink: NSObject, ObservableObject {
                 Task {
                     try? await Task.sleep(for: .seconds(6))
                     self.uploadMusic([URL.documentsDirectory.appending(path: file)])
+                }
+            }
+            // Testing from a Mac: make a face that is already on the watch the active one, "<number>_<version>"
+            if let face = environment["HUASIDELOAD_ACTIVATE"], !Self.facesFromMacDone {
+                Self.facesFromMacDone = true
+                Task {
+                    try? await Task.sleep(for: .seconds(8))
+                    let code = try? await session.activateWatchFace(fileName: face)
+                    let list = try? await session.installedWatchFaces()
+                    self.append(.info, "Mac: activate \(face): \(code.flatMap { $0 }.map(String.init) ?? "no code"); active now: \(list?.first(where: \.isCurrent)?.fileName ?? "unknown")")
+                }
+            }
+            // From a Mac: list the faces with their names; "<number>;<number>" deletes exactly these, never the active or a built-in one
+            if let numbers = environment["HUASIDELOAD_FACELIST"], !Self.facesFromMacDone {
+                Self.facesFromMacDone = true
+                Task {
+                    try? await Task.sleep(for: .seconds(8))
+                    while self.busy != nil { try? await Task.sleep(for: .seconds(1)) }
+                    let faces = (try? await session.installedWatchFaces()) ?? []
+                    let titles = await session.watchFaceNames(faces)
+                    for face in faces {
+                        self.append(.info, "Mac: face \(face.fileName) | \(titles[face.name] ?? "-") | \(face.isCurrent ? "active" : "") \(face.isFactory ? "built in" : "")")
+                    }
+                    for number in numbers.split(separator: ";").map(String.init) where Int(number) != nil {
+                        guard let face = faces.first(where: { $0.name == number }), !face.isCurrent, !face.isFactory else {
+                            self.append(.error, "Mac: not deleted \(number)"); continue
+                        }
+                        let code = try? await session.deleteWatchFace(fileName: face.fileName)
+                        let left = try? await session.installedWatchFaces()
+                        self.append(.info, "Mac: delete \(number): \(code.flatMap { $0 }.map(String.init) ?? "no code"), gone: \(left.map { !$0.contains { $0.name == number } }.map(String.init) ?? "unknown")")
+                    }
+                    self.append(.info, "Mac: face list done")
+                }
+            }
+            // Testing from a Mac: install a bundled watch app by its file name; "Name;Other name" goes on until the watch accepts one
+            if let names = environment["HUASIDELOAD_APP"], !Self.facesFromMacDone {
+                Self.facesFromMacDone = true
+                Task {
+                    try? await Task.sleep(for: .seconds(12))
+                    for name in names.split(separator: ";").map(String.init) {
+                        // A file copied into the app's tmp folder comes first, so a try needs no new iPhone build
+                        let copied = (try? Data(contentsOf: FileManager.default.temporaryDirectory.appending(path: name + ".bin")))
+                            .flatMap { WatchAppCatalog.parse([UInt8]($0), name: name) }
+                        guard let app = copied ?? WatchAppCatalog.all.first(where: { $0.name == name }) else {
+                            self.append(.error, "Mac: no bundled app \(name)"); continue
+                        }
+                        while self.busy != nil { try? await Task.sleep(for: .seconds(1)) }
+                        self.installWatchApp(app)
+                        try? await Task.sleep(for: .seconds(2))
+                        while self.busy != nil { try? await Task.sleep(for: .seconds(1)) }
+                        self.append(.info, "Mac: app \(name) \(app.version): \(self.appInstallStatus?.text ?? "no result")")
+                        if self.appInstallStatus?.ok == true { break }
+                    }
+                    self.append(.info, "Mac: apps done")
+                }
+            }
+            // Testing from a Mac: install bundled watch faces one after another, "Name;Other name"
+            if let names = environment["HUASIDELOAD_FACE"], !Self.facesFromMacDone {
+                Self.facesFromMacDone = true
+                Task {
+                    try? await Task.sleep(for: .seconds(15))
+                    for name in names.split(separator: ";") {
+                        // A file copied into the app's tmp folder comes first, so a try needs no new iPhone build
+                        let copied = FileManager.default.temporaryDirectory.appending(path: name + ".hwt")
+                        guard let url = FileManager.default.fileExists(atPath: copied.path) ? copied : Bundle.main.url(forResource: String(name), withExtension: "hwt") else {
+                            self.append(.error, "Mac: no bundled face \(name)"); continue
+                        }
+                        while self.busy != nil { try? await Task.sleep(for: .seconds(1)) }
+                        self.append(.info, "Mac: installing \(name)")
+                        self.installWatchFace(url)
+                        try? await Task.sleep(for: .seconds(2))
+                        while self.busy != nil { try? await Task.sleep(for: .seconds(1)) }
+                        self.append(.info, "Mac: finished \(name): \(self.watchFaceStage.label)")
+                    }
                 }
             }
             self.features.forEach { $0.watchPaired() }
@@ -977,7 +1056,8 @@ final class WatchLink: NSObject, ObservableObject {
             if let apps = try? await session.installedApps() {
                 self.installedApps = apps
                 self.installedAppsLoaded = true
-                let mine = apps.contains { $0.package == app.package }
+                // After a 103 the list still shows the older build
+                let mine = self.lastInstallStatus != 103 && apps.contains { $0.package == app.package }
                 self.append(mine ? .success : .error, mine ? L("\(app.name) is installed on the watch 🎉", "\(app.name) saatte kurulu 🎉")
                             : L("\(app.name) is not on the watch. For error 103 see README > Troubleshooting",
                                 "\(app.name) saatin listesinde yok. 103 hatası için README > Troubleshooting"))
@@ -1084,7 +1164,9 @@ final class WatchLink: NSObject, ObservableObject {
                         return
                     }
                 } else {
-                let method = WatchFaceUploadMethod.current.resolved(deviceName: self.deviceName)
+                var method = WatchFaceUploadMethod.current.resolved(deviceName: self.deviceName)
+                // A face made for a newer engine (sweeping seconds need 2.8.1) goes out under its own version
+                if WatchFaceUploadMethod.current == .auto, method == .bin, face.version.hasPrefix("2.8") { method = .binFaceVersion }
                 name = method.uploadName(number: WatchFaceUploadMethod.freeNumber(avoiding: before), faceVersion: face.version)
                 payload = method.payload(bin: face.bin, package: face.package)
                 let engine = self.watchFaceParams.map { L(", watch engine \($0.maxVersion.isEmpty ? "?" : $0.maxVersion)", ", saat motoru \($0.maxVersion.isEmpty ? "?" : $0.maxVersion)") } ?? ""
@@ -1543,10 +1625,17 @@ final class WatchLink: NSObject, ObservableObject {
 
     func clearLog() { log.removeAll() }
 
+    private static let clock: DateFormatter = {
+        let clock = DateFormatter()
+        clock.locale = Locale(identifier: "en_US_POSIX")
+        clock.dateFormat = "HH:mm:ss.SSS"
+        return clock
+    }()
+
     // The log is always English, whatever the app's language: logs pasted into issues read the same for everyone
     private func append(_ kind: LogKind, _ text: @autoclosure () -> String, dump: Bool = false) {
         let text = AppLanguage.inEnglish(text)
-        print("[HuaSideload] \(text)")
+        print("[HuaSideload] \(Self.clock.string(from: Date())) \(text)")
         log.append(LogEntry(kind: kind, text: text, isDump: dump))
         if log.count > 1000 { log.removeFirst(log.count - 1000) }
     }
@@ -1578,6 +1667,18 @@ extension WatchLink: WatchFeatureHost {
     func showOnMusicScreen(top: String, main: String, playing: Bool, volumePercent: Int) {
         guard isPaired else { return }
         Task { await session.setMusicInfo(artist: top, title: main, playing: playing, volume: volumePercent * 15 / 100) }
+    }
+
+    func sendWeather(_ report: WatchWeather.Report) async throws {
+        let (support, parts) = try await session.sendWeather(report, first: weatherParts, forecast: !forecastRefused)
+        weatherParts = parts
+        // The current weather still arrives. Not tried again until the app restarts
+        forecastRefused = parts == nil
+        if ProcessInfo.processInfo.environment["HUASIDELOAD_FORECAST"] != nil {
+            for line in await session.probeForecast(report) { append(.info, "Mac: forecast \(line)") }
+            append(.info, "Mac: forecast done")
+        }
+        append(.info, String(format: "Weather support of the watch: %02X %02X %02X", support.basic, support.extended, support.sunMoon) + "; forecast taken: " + (parts.map { "\($0)" } ?? "none"))
     }
 
     func log(_ kind: LogKind, _ text: @autoclosure () -> String) {
@@ -1738,7 +1839,9 @@ extension WatchLink: @preconcurrency CBPeripheralDelegate {
 
         for result in parser.feed(bytes) {
             switch result {
-            case .success(let packet): handle(session.receive(packet))
+            case .success(let packet):
+                handle(session.receive(packet))
+                if isPaired { features.forEach { $0.watchActive() } }
             case .failure(let error): append(.error, error.description)
             }
         }

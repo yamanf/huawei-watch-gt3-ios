@@ -34,6 +34,8 @@ final class WatchSpeaker: NSObject, ObservableObject, CXProviderDelegate {
     // The speaker is on / the call ended
     var onPlaying: (() -> Void)?
     var onEnded: (() -> Void)?
+    // The call could not be started, or its audio could not be opened; argument: why
+    var onFailed: ((String) -> Void)?
     // The mic was switched off on the watch and on again; argument: how long it was off (seconds)
     var onMicToggled: ((TimeInterval) -> Void)?
     // The watch mic's audio while the speaker is on, for a feature that listens (e.g. voice commands).
@@ -107,6 +109,10 @@ final class WatchSpeaker: NSObject, ObservableObject, CXProviderDelegate {
                 guard let error else { return }
                 self.callID = nil
                 self.state = .idle
+                if (error as? CXErrorCodeIncomingCallError)?.code == .filteredByDoNotDisturb {
+                    return self.fail(L("A Focus mode (e.g. Do Not Disturb) on the iPhone blocked the call. Turn it off, or allow this app in it.",
+                                       "iPhone'da açık olan Odak modu aramayı engelledi. Odak'ı kapat ya da bu uygulamaya izin ver."))
+                }
                 self.fail(L("Could not start the call: ", "Arama başlatılamadı: ") + error.localizedDescription)
             }
         }
@@ -281,6 +287,7 @@ final class WatchSpeaker: NSObject, ObservableObject, CXProviderDelegate {
     private func fail(_ text: String) {
         status = text
         log(.error, L("Watch speaker: ", "Saatin hoparlörü: ") + text)
+        onFailed?(text)
     }
 
     // MARK: - CallKit

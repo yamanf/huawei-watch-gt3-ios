@@ -25,13 +25,29 @@ targets:
         optional: true
         buildPhase: resources
         includes: ["*.hwt"]
+      # Key for the Claude helper on the Mac (ignored by git)
+      - path: signing
+        optional: true
+        buildPhase: resources
+        includes: ["claude-link.key"]
     info:
       path: HuaSideload/Info.plist
       properties:
         CFBundleDisplayName: HuaSideload
-        CFBundleShortVersionString: "1.5.4"
-        CFBundleVersion: "15"
+        CFBundleShortVersionString: "1.5.5"
+        CFBundleVersion: "16"
+        # Siri: "Asistana sor" (AssistantIntent.swift)
+        INAlternativeAppNames:
+          - INAlternativeAppName: Asistan
+          - INAlternativeAppName: Asistana
         NSBluetoothAlwaysUsageDescription: Needed to connect to your Huawei watch over Bluetooth.
+        NSLocalNetworkUsageDescription: Saatteki uygulama Mac'ine ve Home Assistant'a bu ağ üzerinden bağlanır.
+        NSMicrophoneUsageDescription: Saatteki Konuş düğmesi için saatin mikrofonu dinlenir.
+        NSSpeechRecognitionUsageDescription: Saatte söylediğin cümle Claude'a gönderilmek üzere yazıya çevrilir.
+        NSBonjourServices: [_claudesaat._tcp]
+        # Home Assistant in the home network answers on plain http
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
         # voip: the watch speaker rings the watch with a CallKit call (refused without it); audio: keeps it playing when locked
         UIBackgroundModes: [bluetooth-central, audio, voip]
         # The app's Documents folder in Finder/iTunes (PC) and the Files app: drop .bin apps and .hwt faces there (#13)

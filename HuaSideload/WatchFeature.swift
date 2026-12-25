@@ -16,6 +16,9 @@ protocol WatchFeature: AnyObject {
     func attach(to host: WatchFeatureHost)
     func watchPaired()
     func connectionLost()
+    // Called for every packet of the watch, also in the background; must return at once
+    func watchActive()
+    func watchAsksForWeather()
     // A JSON message from a watch app; return true if handled
     func handle(_ message: [String: Any], from package: String) async -> Bool
     func musicScreenOpened()
@@ -32,6 +35,8 @@ extension WatchFeature {
     var ownsMusicScreen: Bool { false }
     func watchPaired() {}
     func connectionLost() {}
+    func watchActive() {}
+    func watchAsksForWeather() {}
     func musicScreenOpened() {}
     func musicButton(_ button: MusicControl.Button?, volume: Int?) {}
     func sections() -> AnyView { AnyView(EmptyView()) }
@@ -47,6 +52,8 @@ protocol WatchFeatureHost: AnyObject {
     func bridge(for package: String) -> WatchAppBridge?
     // The two lines, play/pause icon and volume (percent) on the watch's built-in music screen
     func showOnMusicScreen(top: String, main: String, playing: Bool, volumePercent: Int)
+    // Weather for the watch's weather app and watch faces
+    func sendWeather(_ report: WatchWeather.Report) async throws
     // A vibrating notification on the watch
     func notify(title: String, text: String)
     // Phone audio through the watch speaker (rings the watch; see WatchSpeaker)
@@ -64,7 +71,10 @@ protocol WatchFeatureProvider {
 @MainActor
 enum WatchFeatures {
     static func load() -> [WatchFeature] {
-        var features: [WatchFeature] = [HelloFeature()]
+        let claude = ClaudeFeature(), home = HomeFeature(), weather = WeatherFeature()
+        claude.assistant.home = home
+        claude.assistant.weather = weather
+        var features: [WatchFeature] = [HelloFeature(), claude, home, weather]
         if let type = NSClassFromString("HuaSideloadPrivateFeatures") as? NSObject.Type,
            let provider = type.init() as? WatchFeatureProvider {
             features += provider.makeFeatures()

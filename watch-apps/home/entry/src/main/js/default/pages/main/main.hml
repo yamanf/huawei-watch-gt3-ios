@@ -1,0 +1,168 @@
+<stack class="screen">
+    <div class="page" show="{{isList}}">
+        <div class="head" onclick="back">
+            <image class="chevron" src="/common/images/back.png" if="{{deep}}"></image>
+            <div class="titles">
+                <text class="title">{{title}}</text>
+                <text class="under" if="{{hasUnder}}">{{under}}</text>
+            </div>
+        </div>
+        <list class="list" ref="rows">
+            <list-item class="item" for="{{items}}">
+                <div class="pair" if="{{$item.duo}}">
+                    <div class="quick" style="background-color: {{$item.b1}};" onclick="quick($item.x1)" onlongpress="hold($item.x1)">
+                        <div class="spot" style="background-color: {{$item.d1}};">
+                            <image class="icon" src="{{$item.i1}}"></image>
+                        </div>
+                        <text class="quicktext" style="height: {{$item.h1}};">{{$item.n1}}</text>
+                    </div>
+                    <div class="quick" if="{{$item.both}}" style="background-color: {{$item.b2}};" onclick="quick($item.x2)" onlongpress="hold($item.x2)">
+                        <div class="spot" style="background-color: {{$item.d2}};">
+                            <image class="icon" src="{{$item.i2}}"></image>
+                        </div>
+                        <text class="quicktext" style="height: {{$item.h2}};">{{$item.n2}}</text>
+                    </div>
+                </div>
+                <div class="row" if="{{$item.one}}" style="background-color: {{$item.b}};">
+                    <div class="tapzone" style="width: {{$item.z}};" onclick="tap($item.x)">
+                        <div class="dot" if="{{$item.pic}}" style="background-color: {{$item.d}};">
+                            <image class="icon" src="{{$item.i}}"></image>
+                        </div>
+                        <div class="words" style="width: {{$item.w}};">
+                            <text class="tall" if="{{$item.long}}" style="width: {{$item.w}}; color: {{$item.f}};">{{$item.n}}</text>
+                            <text class="name" if="{{$item.short}}" style="width: {{$item.w}}; color: {{$item.f}};">{{$item.n}}</text>
+                            <text class="sub" if="{{$item.two}}" style="width: {{$item.w}}; color: {{$item.c}};">{{$item.s}}</text>
+                        </div>
+                    </div>
+                    <div class="track on" if="{{$item.yes}}" onclick="flip($item.x)">
+                        <div class="knob"></div>
+                    </div>
+                    <div class="track off" if="{{$item.no}}" onclick="flip($item.x)">
+                        <div class="knob"></div>
+                    </div>
+                </div>
+            </list-item>
+        </list>
+    </div>
+
+    <stack class="screen" show="{{isDial}}">
+        <slider class="knobline" ref="knob" min="0" max="100" value="{{turn}}" onchange="spin"></slider>
+        <div class="mask"></div>
+        <progress class="ring" type="arc" percent="{{share}}" style="color: {{ringColor}};"></progress>
+        <div class="dialhead" onclick="back">
+            <image class="chevron" src="/common/images/back.png"></image>
+            <text class="dialtitle">{{title}}</text>
+        </div>
+        <div class="round minus" onclick="less">
+            <div class="flat"></div>
+        </div>
+        <div class="round plus" onclick="more">
+            <image class="cross" src="/common/images/plus.png"></image>
+        </div>
+        <div class="value">
+            <image for="{{digits}}" src="{{$item.i}}" style="width: {{$item.w}}; height: 60px;"></image>
+        </div>
+        <text class="hint" show="{{plain}}">{{under}}</text>
+        <div class="dabs" show="{{vivid}}">
+            <div class="dab" for="{{dabs}}" style="background-color: {{$item.b}};" onclick="dab($item.k)"></div>
+            <div class="dab" onclick="wheel">
+                <image class="disc" src="/common/images/cark.png"></image>
+            </div>
+        </div>
+        <div class="power2" show="{{vivid}}" style="background-color: {{powerColor}};" onclick="chip(0)">
+            <image class="icon" src="/common/images/guc.png"></image>
+        </div>
+        <div class="chips" show="{{plain}}">
+            <div class="chip" for="{{chips}}" style="width: {{$item.w}}; background-color: {{$item.b}};" onclick="chip($idx)">
+                <text class="chiptext" style="width: {{$item.w}}; color: {{$item.f}};">{{$item.n}}</text>
+            </div>
+        </div>
+    </stack>
+
+    <stack class="screen" show="{{isPad}}">
+        <div class="padhead" onclick="back">
+            <image class="chevron" src="/common/images/back.png"></image>
+            <text class="padtitle">{{title}}</text>
+        </div>
+        <div class="key x0 y0" if="{{kback}}" onclick="press('back')">
+            <text class="keytext">Geri</text>
+        </div>
+        <div class="key arrow x1 y0" onclick="press('up')">
+            <image class="icon" src="/common/images/up.png"></image>
+        </div>
+        <div class="key x2 y0" if="{{kmenu}}" onclick="press('menu')">
+            <text class="keytext">{{menuText}}</text>
+        </div>
+        <div class="key arrow x0 y1" onclick="press('left')">
+            <image class="icon" src="/common/images/left.png"></image>
+        </div>
+        <div class="key ok x1 y1" if="{{kok}}" onclick="press('ok')">
+            <text class="oktext">Tamam</text>
+        </div>
+        <div class="key arrow x2 y1" onclick="press('right')">
+            <image class="icon" src="/common/images/right.png"></image>
+        </div>
+        <div class="key x0 y2" if="{{kvol}}" onclick="press('vdown')">
+            <text class="keytext">Ses -</text>
+        </div>
+        <div class="key arrow x1 y2" onclick="press('down')">
+            <image class="icon" src="/common/images/down.png"></image>
+        </div>
+        <div class="key x2 y2" if="{{kvol}}" onclick="press('vup')">
+            <text class="keytext">Ses +</text>
+        </div>
+        <div class="power" if="{{kpower}}" onclick="press('power')">
+            <text class="keytext">Güç</text>
+        </div>
+    </stack>
+
+    <stack class="screen" show="{{isWheel}}">
+        <div class="halo" show="{{haloBig}}" style="left: {{haloX}}; top: {{haloY}};"></div>
+        <div class="halo2" show="{{haloSmall}}" style="left: {{haloX}}; top: {{haloY}};"></div>
+        <div class="paint" for="{{ring}}" style="left: {{$item.x}}; top: {{$item.y}}; background-color: {{$item.b}};" onclick="paint($item.k)"></div>
+        <div class="paint2" for="{{core}}" style="left: {{$item.x}}; top: {{$item.y}}; background-color: {{$item.b}};" onclick="paint($item.k)"></div>
+        <div class="hub" style="background-color: {{chosen}};" onclick="back">
+            <div class="hole">
+                <image class="chevron" src="/common/images/back.png"></image>
+            </div>
+        </div>
+    </stack>
+
+    <div class="page" show="{{isKeys}}">
+        <div class="keyhead" onclick="back">
+            <image class="chevron" src="/common/images/back.png"></image>
+            <text class="keytitle" style="color: {{titleColor}};">{{title}}</text>
+        </div>
+        <div class="keyrows">
+            <div class="keyrow">
+                <div class="tile" for="{{keys0}}" style="width: {{$item.w}}; height: {{$item.h}}; background-color: {{$item.b}};" onclick="hit($item.k)">
+                    <image class="icon" src="{{$item.i}}" if="{{$item.pic}}"></image>
+                    <text class="tiletext" style="width: {{$item.t}}; color: {{$item.f}};">{{$item.n}}</text>
+                </div>
+            </div>
+            <div class="keyrow">
+                <div class="tile" for="{{keys1}}" style="width: {{$item.w}}; height: {{$item.h}}; background-color: {{$item.b}};" onclick="hit($item.k)">
+                    <image class="icon" src="{{$item.i}}" if="{{$item.pic}}"></image>
+                    <text class="tiletext" style="width: {{$item.t}}; color: {{$item.f}};">{{$item.n}}</text>
+                </div>
+            </div>
+            <div class="keyrow">
+                <div class="tile" for="{{keys2}}" style="width: {{$item.w}}; height: {{$item.h}}; background-color: {{$item.b}};" onclick="hit($item.k)">
+                    <image class="icon" src="{{$item.i}}" if="{{$item.pic}}"></image>
+                    <text class="tiletext" style="width: {{$item.t}}; color: {{$item.f}};">{{$item.n}}</text>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cover" show="{{isNote}}">
+        <image class="big" src="/common/images/home.png"></image>
+        <text class="note">{{note}}</text>
+        <div class="retry" if="{{failed}}" onclick="again">
+            <text class="retrytext">Yeniden dene</text>
+        </div>
+        <div class="retry" if="{{stuck}}" onclick="back">
+            <text class="retrytext">Geri</text>
+        </div>
+    </div>
+</stack>

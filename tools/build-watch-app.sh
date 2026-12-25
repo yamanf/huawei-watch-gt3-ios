@@ -110,6 +110,31 @@ if grep -q 'COMPILE RESULT:FAIL' "$BUILD/compile.log" || [ ! -f "$BUILD/loader_o
   fail "compile failed ($BUILD/compile.log)"
 fi
 
+# The watch parses this source with little memory, so comments and long names go. Never add --compress: it changes the value
+# the script evaluates to, which is how the watch gets the page (tools/check-watch-bundle.js checks that)
+if [ "$MODE" = debug ]; then
+  find "$BUILD/loader_out_lite" -name '*.js' | while IFS= read -r file; do
+    "$NODE" "$SDK/js/build-tools/ace-loader/node_modules/terser/bin/terser" "$file" --ecma 5 --mangle --format comments=false -o "$file.min" \
+      && mv "$file.min" "$file" || fail "minify failed ($file)"
+    # webpack names its modules after the long folder path on this Mac; on the watch they only take memory
+    sed -E -e "s#$SDK/js/build-tools/ace-loader/##g" -e 's#(\.\./)+[^"!]*/build/src/main/js/default/#./#g' "$file" > "$file.min" && mv "$file.min" "$file" || fail "could not shorten module names ($file)"
+  done
+  "$NODE" "$REPO/tools/check-watch-bundle.js" "$BUILD/loader_out_lite/js/default" || fail "the watch could not open these pages"
+fi
+
+# While installing (between 60 % and 70 %) the watch turns every script into bytecode and answers 103 when that fails.
+# The SDK's converter refuses the same things, a regular expression literal for one, so it is asked first
+SNAPSHOT="$SDK/js/build-tools/ace-loader/bin/jerry-snapshot"
+if [ "$MODE" = debug ] && [ -x "$SNAPSHOT" ]; then
+  find "$BUILD/loader_out_lite" -name '*.js' | while IFS= read -r file; do
+    rm -f "$BUILD/check.bc"
+    # From the script's own folder: the converter keeps the file name in the same small memory, so a long path could fail it
+    (cd "$(dirname "$file")" && "$SNAPSHOT" generate -o "$BUILD/check.bc" "$(basename "$file")") > "$BUILD/snapshot.log" 2>&1 || true
+    [ -s "$BUILD/check.bc" ] || { cat "$BUILD/snapshot.log" >&2; fail "the watch could not convert this script while installing ($file)"; }
+  done
+  rm -f "$BUILD/check.bc"
+fi
+
 # The image converter writes every picture twice for API <= 6 (x.bin for older runtimes, x.png.bin for newer ones),
 # raw at 4 bytes per pixel. HUASIDELOAD_LEGACY_IMAGES=1 keeps only x.bin, which halves big apps (the simulator reads either)
 if [ "${HUASIDELOAD_LEGACY_IMAGES:-}" = 1 ]; then
