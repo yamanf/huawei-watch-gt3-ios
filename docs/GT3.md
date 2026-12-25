@@ -41,6 +41,8 @@ The watch has no internet access of its own here. Every request goes through the
 | `tools/watchface.py`, `make-classic-face.py`, `make-lcd-face.py` | watch face maker |
 | `tools/check-watch-bundle.js` | checks a compiled watch app before it goes to the watch |
 
+For an app of your own start with the [step-by-step guide](CUSTOM-APPS.md) ([Türkçe](CUSTOM-APPS.tr.md)).
+
 First set up the upstream project: the iPhone app ([README](../README.md#3-install-the-iphone-app-and-pair-the-watch)) and watch app
 signing ([developer guide, 2.1](DEVELOPMENT.md#21-huawei-developer-account-and-signing-once)). Each watch app needs its **own package name and
 debug profile** from AppGallery Connect.

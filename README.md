@@ -11,6 +11,8 @@
 
 ## What this fork adds
 
+**Want your own app on the watch?** Step by step: [English](docs/CUSTOM-APPS.md) · [Türkçe](docs/CUSTOM-APPS.tr.md)
+
 | <img src="docs/gt3/face-altin.png" width="170" alt="Altin Klasik watch face"> | <img src="docs/gt3/face-yesil.png" width="170" alt="Yesil Klasik watch face"> | <img src="docs/gt3/face-lcd.png" width="170" alt="Retro LCD watch face"> |
 |:---:|:---:|:---:|
 
@@ -19,6 +21,7 @@
 - **Voice assistant** on the watch and through Siri, for the home, the weather, reminders and questions.
 - **Weather, sunrise and sunset** sent to the watch, including the rule the GT 3 follows for forecasts (24 hours and 8 days, nothing else).
 - **Watch faces made with Python**, three finished faces with the next sunrise or sunset and last night's sleep, and notes on the format.
+- **A guide for your own apps** on the GT 3, from signing to the first message, with two complete apps to learn from.
 - **A stricter build** for watch apps that finds the causes of error 103 before the watch does.
 
 **➡ [Full description, setup, security model and lessons learned](docs/GT3.md)**
@@ -34,6 +37,8 @@ Bu depo, iPhone ile kullanılan bir HUAWEI WATCH GT 3'e kendi uygulamalarını v
 - **Hava durumu, gün doğumu ve batımı:** GT 3 tahmini yalnızca tam 24 saat ve 8 gün olarak kabul ediyor.
 - **Python ile kadran yapımı** ve üç hazır kadran.
 - **103 hatasını saate yüklemeden önce yakalayan** derleme denetimleri.
+
+- **Kendi uygulamanı yükleme rehberi:** [docs/CUSTOM-APPS.tr.md](docs/CUSTOM-APPS.tr.md) (Türkçe).
 
 Kurulum, güvenlik sınırları ve öğrendiklerimiz: [docs/GT3.md](docs/GT3.md) (İngilizce). Resmî bir proje değildir; Huawei ya da Anthropic ile bağlantısı yoktur.
 
