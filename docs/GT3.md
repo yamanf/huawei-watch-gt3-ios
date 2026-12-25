@@ -146,7 +146,7 @@ What we found on the GT 3, which refused every forecast with `0x1C139` at first:
 |:---:|:---:|:---:|
 | Altın Klasik | Yeşil Klasik | Retro LCD |
 
-These are the previews the tool renders, not photos of the watch. Faces need no developer account and no signature. The finished ones are in `WatchFaces/`.
+These are the previews the tool renders, not photos of the watch. The font and wording of the sleep time are a guess in them. Faces need no developer account and no signature. The finished ones are in `WatchFaces/`.
 
 ```bash
 pip3 install pillow
@@ -156,13 +156,17 @@ python3 tools/make-lcd-face.py build/preview/lcd
 
 Both write the `.hwt` into `WatchFaces/` and previews into the folder you name. `tools/watchface.py` holds the format: pictures, layers, widgets, always-on part.
 
+A text layer is layer kind 0, protobuf field 3: box (1), colour (2), font (3), alignment (4), value (5), always-on mode (7). It has to sit in a widget. We learned
+it from the notes of [huawei-band-watchface](https://github.com/WZY032013/huawei-band-watchface). Fonts 146, 163 and 127 all show on the GT 3.
+
 Value codes, with how sure we are:
 
 | Code | Shows | Status |
 |---|---|---|
 | 0, 2, 4, 9, 53, 59–62 | steps, heart rate, temperature, battery, weather, digits of the time | used in the faces here |
-| 119, 135–138 | sunrise or sunset picture, digits of the next one's time | reported for Watch Fit 3 faces, **not yet confirmed on a GT 3** |
-| 142 | sleep time as text | reported for a Huawei band in [huawei-band-watchface](https://github.com/WZY032013/huawei-band-watchface), **not yet confirmed on a GT 3** |
+| 135–138 | digits of the time of the next sunrise or sunset | **work on the GT 3**, once it has a forecast (section 4) |
+| 119 | picture for sunrise or sunset | the GT 3 fills it; which number means which is still open, so the faces use one neutral picture |
+| 142 | last night's sleep | **works on the GT 3 as a text layer only** (the watch writes it in its own font). With pictures of digits the place stays empty |
 | 542 | sweeping seconds of newer engines | **does not work on the GT 3**: the hand stands still |
 
 ## 6. Lessons for watch app developers

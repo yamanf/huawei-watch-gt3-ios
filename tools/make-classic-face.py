@@ -360,6 +360,11 @@ def design(green=False, sweep=False):
     widgets.append(((78, C - 24, 110, 48), 21, [el(IMAGE, f.add(horizon()), 81, C - 13), el(IMAGE, f.add(tint(small(dots2), PENCIL)), sx + 2 * sw, sy)]
                     + [el(LIST, tens, sx + i * sw + gap * (i > 1), sy, v) for i, v in enumerate((SUN_H10, SUN_H1, SUN_M10, SUN_M1))]))
 
+    # Last night's sleep, on the other side of the small time
+    moon = big((22, 22)); q = ImageDraw.Draw(moon)
+    q.ellipse([2 * SS, 2 * SS, 20 * SS, 20 * SS], fill=PENCIL + (255,)); q.ellipse([8 * SS, -1 * SS, 24 * SS, 15 * SS], fill=PENCIL + (0,))
+    widgets.append(((294, 266, 114, 36), 25, [el(IMAGE, f.add(small(moon)), 296, 273), text(318, 266, 88, 36, SLEEP, PENCIL)]))
+
     date, limit = [], 2 * math.radians(DAY_HALF) * (DAY_R - DAY_H / 2)
     for mode, a, b in ((0, INK, INK), (1, AOD, AOD)):
         words = []

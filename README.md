@@ -18,7 +18,7 @@
 - **Home Assistant on the wrist:** lights, colours, covers, heating, remotes and scenes, with the crown for percentages.
 - **Voice assistant** on the watch and through Siri, for the home, the weather, reminders and questions.
 - **Weather, sunrise and sunset** sent to the watch, including the rule the GT 3 follows for forecasts (24 hours and 8 days, nothing else).
-- **Watch faces made with Python**, three finished faces, and notes on the format.
+- **Watch faces made with Python**, three finished faces with the next sunrise or sunset and last night's sleep, and notes on the format.
 - **A stricter build** for watch apps that finds the causes of error 103 before the watch does.
 
 **➡ [Full description, setup, security model and lessons learned](docs/GT3.md)**

@@ -45,6 +45,7 @@ ICONS = {
 STEP = ['.##.....', '####....', '####....', '.##..##.', '....####', '.#..####', '##...##.', '........', '.....##.', '.....##.']
 PULSE = ['.##.##.', '#######', '#######', '#######', '.#####.', '..###..', '...#...']
 SUN = ['.....##.....', '.#...##...#.', '..#......#..', '....####....', '...######...', '.#.######.#.', '............', '############', '............', '...######...']
+MOON = ['..###..', '.##....', '##.....', '##.....', '##....#', '.##..##', '..####.']
 CELL = ['.#########..', '.#.......#..', '.#.......##.', '.#.......##.', '.#.......#..', '.#########..']
 
 
@@ -137,9 +138,9 @@ def ring(color):
     return tint(m.resize((2 * r, 2 * r), Image.LANCZOS), color), r
 
 
-BIG, SMALL, TEMP_SIZE, INFO, DATE = (43, 63, 9), (25, 40, 6), (13, 22, 3), (12, 21, 3), (12, 21, 3)
+BIG, SMALL, TEMP_SIZE, INFO, DATE = (43, 63, 9), (22, 33, 5), (13, 22, 3), (12, 21, 3), (12, 21, 3)
 XT, YT = (80, 131, 204, 255), 237
-XS, YS = (316, 347), 260
+XS, YS = (316, 345), 267
 STEPS_R, HEART_R, BATTERY_R, YI = 203, 290, 372, 318
 TEMP_R, TEMP_Y = 362, 201
 MAP_X, MAP_Y, ROW = 186, 116, 202
@@ -202,6 +203,7 @@ def design():
     fixed = lambda rows, size, x, y: bg.alpha_composite(lit(dots(rows, size), INK), (x, y))
     fixed(SUN, 2, 184, 404); fixed(['#', '.', '.', '#'], 3, SUN_X + 34, SUN_Y + 6)
     fixed(STEP, 2, 102, 319); fixed(PULSE, 3, 217, 318); fixed(CELL, 2, 303, 323)
+    fixed(MOON, 2, 306, 240)
     fixed(['.##.', '#..#', '#..#', '.##.'], 2, TEMP_R + 2, TEMP_Y); bg.alpha_composite(lit(word('C', 3), INK), (TEMP_R + 12, TEMP_Y))
 
     background, date, time, widgets = [], [], [], []
@@ -229,6 +231,7 @@ def design():
     for box, kind, right, v in (((98, 312, 108, 36), 10, STEPS_R, STEPS), ((214, 312, 80, 36), 11, HEART_R, HEART), ((300, 312, 74, 36), 17, BATTERY_R, BATTERY)):
         widgets.append((box, kind, [el(NUMBER, info, right, YI, v, align=2)]))
     widgets.append(((174, 392, 118, 42), 21, [el(LIST, info, x, SUN_Y, v) for x, v in zip(sun_x(), (SUN_H10, SUN_H1, SUN_M10, SUN_M1))]))
+    widgets.append(((304, 230, 104, 36), 25, [text(324, 230, 82, 36, SLEEP, INK)]))      # last night's sleep
     f.groups = [(0, background), (3, widgets), (2, date), (1, time)]
     return f
 

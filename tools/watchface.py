@@ -21,12 +21,20 @@ SUN_H10, SUN_H1, SUN_M10, SUN_M1 = 135, 136, 137, 138
 STEPS_RATIO, BATTERY_RATIO, HOUR_HAND, MINUTE_HAND, SECOND_HAND = 161, 163, 150, 153, 154
 # Seen in published faces, used for sweeping seconds (faces of version 2.8.1). On a GT 3 (face engine 2.2) the hand stands still, sent as version 1.0.0 or 2.8.1
 SWEEP_HAND = 542
-IMAGE, LIST, NUMBER, HAND, BAR = 1, 2, 3, 5, 6
+# Last night's sleep. Only a text layer shows it: with pictures of digits the GT 3 leaves the place empty
+SLEEP = 142
+TEXT, IMAGE, LIST, NUMBER, HAND, BAR = 0, 1, 2, 3, 5, 6
+FONT_SMALL, FONT_MEDIUM, FONT_LARGE = 146, 163, 127     # fonts of the watch
 
 
 def el(kind, names, x, y, value=None, aod=0, align=0, sign=None, w=0, h=0):
     """For a hand x, y is the point it turns around, w, h the same point inside its picture (which points to 12)."""
     return dict(kind=kind, names=names if isinstance(names, list) else [names], x=x, y=y, value=value, aod=aod, align=align, sign=sign, w=w, h=h)
+
+
+def text(x, y, w, h, value, color, font=FONT_SMALL):
+    """The watch writes the value itself, centred in the box. Works inside a widget only."""
+    return dict(el(TEXT, [], x, y, value, w=w, h=h, sign=font), color=color)
 
 
 def tint(mask, color):
@@ -52,6 +60,10 @@ def simulate(f, v, aod=0):
     flat = [e for _, g in f.groups for e in g]
     for e in [x for y in flat for x in (y[2] if isinstance(y, tuple) else [y])]:
         if e['aod'] != aod: continue
+        if e['kind'] == TEXT:     # only a guess of the watch's own font and wording
+            ImageDraw.Draw(im).text((e['x'] + e['w'] / 2, e['y'] + e['h'] / 2), str(v[e['value']]), fill=e['color'], anchor='mm',
+                                    font=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial.ttf', 23))
+            continue
         p, x, y = f.pic(e['names'][0]), e['x'], e['y']
         if e['kind'] == LIST: p = f.pic(e['names'][v[e['value']]])
         elif e['kind'] == BAR:
@@ -74,8 +86,8 @@ def simulate(f, v, aod=0):
     return Image.composite(im, Image.new('RGBA', (N, N), BLACK + (255,)), m.resize((N, N), Image.LANCZOS))
 
 
-def values(hour, minute, day, month, weekday, weather, temp, high, low, steps, heart, battery, second=0, sun=(17, 48)):
-    return {SUN_H10: sun[0] // 10, SUN_H1: sun[0] % 10, SUN_M10: sun[1] // 10, SUN_M1: sun[1] % 10, HOUR_HAND: (hour % 12 + minute / 60) * 30, MINUTE_HAND: minute * 6, SECOND_HAND: second * 6, SWEEP_HAND: second * 6, S10: second // 10, S1: second % 10, H10: hour // 10, H1: hour % 10, M10: minute // 10, M1: minute % 10, D10: day // 10, D1: day % 10, MONTH: month, WEEKDAY: weekday,
+def values(hour, minute, day, month, weekday, weather, temp, high, low, steps, heart, battery, second=0, sun=(17, 48), sleep='7h 32m'):
+    return {SLEEP: sleep, SUN_H10: sun[0] // 10, SUN_H1: sun[0] % 10, SUN_M10: sun[1] // 10, SUN_M1: sun[1] % 10, HOUR_HAND: (hour % 12 + minute / 60) * 30, MINUTE_HAND: minute * 6, SECOND_HAND: second * 6, SWEEP_HAND: second * 6, S10: second // 10, S1: second % 10, H10: hour // 10, H1: hour % 10, M10: minute // 10, M1: minute % 10, D10: day // 10, D1: day % 10, MONTH: month, WEEKDAY: weekday,
             WEATHER_ICON: WEATHER.index(weather), TEMP: temp, HIGH: high, LOW: low, STEPS: steps, HEART: heart, BATTERY: battery, BATTERY_RATIO: battery}
 
 
@@ -103,7 +115,9 @@ png = lambda n: 'A100_%03d.png' % n
 
 def layer(i, e):
     names, at = [(1, name(n)) for n in e['names']], [(1, e['x']), (2, e['y'])]
-    if e['kind'] == IMAGE: body = (4, names + [(2, at), (5, e['aod']), (6, 0)])
+    if e['kind'] == TEXT:
+        body = (3, [(1, at + [(3, e['w']), (4, e['h'])]), (2, list(zip((1, 2, 3, 4), e['color'] + (255,)))), (3, e['sign']), (4, 1), (5, e['value']), (7, e['aod'])])
+    elif e['kind'] == IMAGE: body = (4, names + [(2, at), (5, e['aod']), (6, 0)])
     elif e['kind'] == LIST: body = (5, names + [(2, at), (3, e['value']), (6, e['aod'])])
     elif e['kind'] == BAR: body = (9, names + [(2, at + [(3, e['w']), (4, e['h'])]), (3, e['value']), (6, e['aod']), (7, 0)])
     elif e['kind'] == HAND:
@@ -151,7 +165,8 @@ def xml(f):
     def line(i, e):
         a = {'index': i + 1}
         many, at = ','.join(png(n) for n in e['names']), '%d,%d' % (e['x'], e['y'])
-        if e['kind'] == IMAGE: a.update(draw_type='single_res', ambient_mode=e['aod'], res_name=many, res_position=at)
+        if e['kind'] == TEXT: a.update(draw_type='text', value_type=e['value'], ambient_mode=e['aod'], font_type=e['sign'], rect='%s,%d,%d' % (at, e['w'], e['h']))
+        elif e['kind'] == IMAGE: a.update(draw_type='single_res', ambient_mode=e['aod'], res_name=many, res_position=at)
         elif e['kind'] == LIST: a.update(draw_type='selected_res', value_type=e['value'], ambient_mode=e['aod'], res_name=many, res_position=at)
         elif e['kind'] == BAR: a.update(draw_type='line_res', res_primary=many, res_secondary='', value_type=e['value'], ambient_mode=e['aod'], rect='%s,%d,%d' % (at, e['w'], e['h']), line_cap='square')
         elif e['kind'] == HAND: a.update(draw_type='hand_res', value_type=e['value'], ambient_mode=e['aod'], res_left=many, rotate_start_angel=0, rotate_end_angel=360,
